@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aktien-Finder — Akkumulation, Einstiegs- & Verkaufszonen</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- TradingView Lightweight Charts (lädt zur Laufzeit aus dem CDN) -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>📈 Aktien-Finder</h1>
+    <p class="tagline">
+      Akkumulationsfenster, Einstiegs- &amp; Verkaufszonen — auf Basis von
+      Elliott-Wellen und Support/Resistance.
+    </p>
+  </header>
+
+  <main class="container">
+    <form id="search-form" class="search">
+      <input
+        id="ticker"
+        type="text"
+        placeholder="Ticker eingeben, z.B. AAPL oder SAP.DE"
+        autocomplete="off"
+        required
+      />
+      <select id="period" title="Zeitraum">
+        <option value="6mo">6 Monate</option>
+        <option value="1y" selected>1 Jahr</option>
+        <option value="2y">2 Jahre</option>
+        <option value="5y">5 Jahre</option>
+      </select>
+      <select id="interval" title="Intervall">
+        <option value="1d" selected>Täglich</option>
+        <option value="1wk">Wöchentlich</option>
+      </select>
+      <button type="submit" id="analyze-btn">Analysieren</button>
+    </form>
+
+    <div id="examples" class="examples">
+      Beispiele:
+      <button class="chip" data-ticker="AAPL">AAPL</button>
+      <button class="chip" data-ticker="MSFT">MSFT</button>
+      <button class="chip" data-ticker="SAP.DE">SAP.DE</button>
+      <button class="chip" data-ticker="BMW.DE">BMW.DE</button>
+    </div>
+
+    <div id="status" class="status" hidden></div>
+    <div id="demo-notice" class="notice" hidden></div>
+
+    <section id="results" hidden>
+      <div class="result-header">
+        <h2 id="result-title"></h2>
+        <span id="last-price" class="badge"></span>
+      </div>
+
+      <div id="chart" class="chart"></div>
+
+      <div class="cards">
+        <div class="card" id="card-accumulation">
+          <h3>Akkumulationsfenster</h3>
+          <div id="accum-flag" class="flag"></div>
+          <p id="accum-desc" class="muted"></p>
+        </div>
+
+        <div class="card entry" id="card-entry">
+          <h3>🟢 Einstiegszone</h3>
+          <div id="entry-range" class="range"></div>
+          <p id="entry-rationale" class="muted"></p>
+        </div>
+
+        <div class="card exit" id="card-exit">
+          <h3>🔴 Verkaufszone</h3>
+          <div id="exit-range" class="range"></div>
+          <p id="exit-rationale" class="muted"></p>
+        </div>
+
+        <div class="card" id="card-elliott">
+          <h3>🌊 Elliott-Wellen</h3>
+          <div id="elliott-current" class="range"></div>
+          <p id="elliott-desc" class="muted"></p>
+          <div id="elliott-confidence" class="conf"></div>
+        </div>
+      </div>
+
+      <div class="card summary-card">
+        <h3>Zusammenfassung</h3>
+        <p id="summary"></p>
+        <details>
+          <summary>Erkannte Support-/Resistance-Levels</summary>
+          <ul id="levels-list"></ul>
+        </details>
+      </div>
+
+      <p id="disclaimer" class="disclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Daten via Yahoo Finance (yfinance). Bildungs- und Demonstrationszweck — keine Anlageberatung.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

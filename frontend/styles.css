@@ -1,0 +1,182 @@
+:root {
+  --bg: #0e1117;
+  --panel: #161b22;
+  --panel-2: #1c2230;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #2f81f7;
+  --green: #2ea043;
+  --green-soft: rgba(46, 160, 67, 0.15);
+  --red: #f85149;
+  --red-soft: rgba(248, 81, 73, 0.15);
+  --border: #30363d;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.topbar {
+  padding: 28px 20px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #11161f, var(--bg));
+}
+.topbar h1 { margin: 0 0 6px; font-size: 1.9rem; }
+.tagline { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 40px; }
+
+.search {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search input, .search select, .search button {
+  font-size: 1rem;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+.search input { flex: 1 1 240px; }
+.search button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.search button:hover { filter: brightness(1.1); }
+.search button:disabled { opacity: 0.6; cursor: progress; }
+
+.examples { margin: 12px 2px; color: var(--muted); font-size: 0.9rem; }
+.chip {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 0 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.chip:hover { border-color: var(--accent); }
+
+.status {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.status.error { border-color: var(--red); color: var(--red); }
+
+.notice {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: rgba(210, 153, 34, 0.12);
+  border: 1px solid #9e6a03;
+  color: #e3b341;
+  font-size: 0.9rem;
+}
+
+.result-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+.result-header h2 { margin: 0; }
+.badge {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+}
+
+.chart {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.card.entry { border-color: var(--green); }
+.card.exit { border-color: var(--red); }
+
+.flag { font-weight: 700; font-size: 1.1rem; }
+.flag.yes { color: var(--green); }
+.flag.no { color: var(--muted); }
+
+.range { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+.card.entry .range { color: var(--green); }
+.card.exit .range { color: var(--red); }
+
+.muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+.conf {
+  margin-top: 10px;
+  height: 8px;
+  background: var(--panel-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.conf > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.summary-card { margin-top: 4px; }
+.summary-card p { margin: 0 0 8px; }
+.summary-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--accent); }
+
+.disclaimer {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--red-soft);
+  border: 1px solid var(--red);
+  font-size: 0.85rem;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 22px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 560px) {
+  .search { flex-direction: column; }
+  .search input, .search select, .search button { width: 100%; }
+}
