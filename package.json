@@ -1,0 +1,19 @@
+{
+  "name": "aktien-finder",
+  "version": "1.0.0",
+  "description": "Aktien-Analyse auf Basis von Elliott-Wellen, Unterstützungs-/Widerstandszonen und Wyckoff-Akkumulation",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node src/lib/analyze.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
